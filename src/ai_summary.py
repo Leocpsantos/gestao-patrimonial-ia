@@ -10,7 +10,7 @@ from datetime import datetime
 
 from dotenv import load_dotenv
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 REQUIRED_KEYS = ("resumo_pt", "summary_en", "achados", "recomendacoes")
 
 INSTRUCTIONS = """Você é um analista de controle patrimonial. Com base SOMENTE nos dados abaixo

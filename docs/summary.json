@@ -1,0 +1,18 @@
+{
+  "resumo_pt": "O presente relatório apresenta a situação do controle patrimonial da empresa com matriz em Lucélia/SP, considerando uma base total de 1.500 ativos. Destaca-se que 1.225 ativos encontram-se em uso, 44 em manutenção, e há um total de 223 itens totalmente depreciados ainda em operação. O valor de aquisição total atinge R$ 13.257.934,28, com um valor contábil total de R$ 5.731.797,64 e um percentual depreciado de 56,77%.",
+  "summary_en": "This report presents the asset management situation of the company headquartered in Lucélia/SP, considering a total base of 1,500 assets. It is highlighted that 1,225 assets are in use, 44 are under maintenance, and there are 223 fully depreciated items still in operation. The total acquisition value reaches R$ 13,257,934.28, with a total book value of R$ 5,731,797.64 and a depreciated percentage of 56.77%.",
+  "achados": [
+    "A empresa possui um total de 1.500 ativos, sendo 1.225 em uso e 44 em manutenção.",
+    "O valor de aquisição total é de R$ 13.257.934,28 e o valor contábil total é de R$ 5.731.797.64.",
+    "Existem 223 ativos totalmente depreciados que continuam em uso na operação.",
+    "O estado de conservação indica 166 ativos ruins e 39 inservíveis.",
+    "No ano corrente de 2026, foram registradas 53 baixas patrimoniais."
+  ],
+  "recomendacoes": [
+    "Realizar uma revisão detalhada dos 223 ativos totalmente depreciados em uso para planejar substituições ou baixas definitivas.",
+    "Intensificar o plano de manutenção e renovação dos ativos classificados nos estados de conservação ruim e inservível.",
+    "Auditar os 44 ativos atualmente em manutenção para otimizar o tempo de retorno à operação."
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-11-27T13:22:21"
+}

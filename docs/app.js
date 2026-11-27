@@ -95,7 +95,7 @@ function renderCharts(m) {
         label: (c) => ` ${brl.format(c.raw)} · ${int.format(setor[c.dataIndex].qtd)} ativos`,
       } } },
       scales: {
-        x: { grid: { color: css("--grid") }, ticks: { color: css("--text-2"), callback: (v) => short(v) }, border: { display: false } },
+        x: { grid: { color: css("--grid") }, ticks: { color: css("--text-2"), callback: (v) => short(v), maxTicksLimit: 5, maxRotation: 0 }, border: { display: false } },
         y: { grid: { display: false }, ticks: { color: css("--text-2") } },
       },
     }),
