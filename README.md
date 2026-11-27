@@ -39,7 +39,7 @@ pip install -r requirements.txt
 
 python run.py                      # data -> SQLite -> metrics -> docs/data.json
 python -m http.server 8000 -d docs # open http://localhost:8000
-python -m pytest -q                # 20 tests, none of them call the API
+python -m pytest -q                # 22 tests, none of them call the API
 ```
 
 For the AI summary, create a free key at [Google AI Studio](https://aistudio.google.com/apikey), copy `.env.example` to `.env`, fill in `GEMINI_API_KEY` and run `python run.py` again. Without a key the pipeline still runs and keeps the last summary. The `.env` file is git-ignored.

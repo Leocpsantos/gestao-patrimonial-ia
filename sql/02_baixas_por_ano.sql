@@ -4,6 +4,6 @@ SELECT CAST(strftime('%Y', data_baixa) AS INTEGER) AS ano,
        COUNT(*) AS qtd,
        ROUND(SUM(valor_aquisicao), 2) AS valor_aquisicao
 FROM ativos
-WHERE status = 'Baixado'
+WHERE status = 'Baixado' AND data_baixa <= :ref
 GROUP BY ano, motivo
 ORDER BY ano, motivo;

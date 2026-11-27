@@ -71,3 +71,23 @@ def test_save_json_keeps_accents(tmp_path):
     text = path.read_text(encoding="utf-8")
     assert "Lucélia" in text
     assert json.loads(text)["cidade"] == "Lucélia"
+
+
+def test_assets_after_reference_date_are_ignored(tmp_path):
+    df = pd.DataFrame([
+        _row("000001", "Informática", date(2024, 5, 27), 1200.0),
+        _row("000002", "Informática", date(2027, 1, 10), 9999.0),  # bought after REF
+    ])
+    path = tmp_path / "inv.db"
+    write_db(df, path)
+    m = build_metrics(path, REF)
+    assert m["kpis"]["total_ativos"] == 1
+    assert m["kpis"]["valor_aquisicao_total"] == 1200.0
+
+
+def test_total_critical_is_reported_even_when_list_is_capped(db, monkeypatch):
+    import src.analysis as analysis
+    monkeypatch.setattr(analysis, "MAX_CRITICAL", 1)
+    m = analysis.build_metrics(db, REF)
+    assert len(m["criticos"]) == 1
+    assert m["kpis"]["total_criticos"] == 2

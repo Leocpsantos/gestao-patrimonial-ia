@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T13:22:18",
+  "generated_at": "2026-11-27T15:35:48",
   "ref_date": "2026-11-27",
   "kpis": {
     "total_ativos": 1500,
@@ -9,7 +9,8 @@
     "valor_contabil_total": 5731797.64,
     "pct_depreciado": 0.5677,
     "totalmente_depreciados_em_uso": 223,
-    "baixas_ano_corrente": 53
+    "baixas_ano_corrente": 53,
+    "total_criticos": 326
   },
   "por_setor": [
     {

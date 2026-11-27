@@ -4,4 +4,5 @@ SELECT a.plaqueta, a.descricao, a.categoria, a.setor, a.unidade, a.cidade, a.uf,
        c.vida_util_anos
 FROM ativos AS a
 JOIN categorias AS c ON c.categoria = a.categoria
-WHERE a.status <> 'Baixado';
+WHERE a.status <> 'Baixado'
+  AND a.data_aquisicao <= :ref;

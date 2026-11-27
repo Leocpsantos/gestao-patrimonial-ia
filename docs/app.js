@@ -157,7 +157,7 @@ function renderCharts(m) {
   });
 }
 
-function renderTable(rows) {
+function renderTable(rows, total = rows.length) {
   const body = document.getElementById("crit-body");
   const text = document.getElementById("f-text");
   const setor = document.getElementById("f-setor");
@@ -168,7 +168,8 @@ function renderTable(rows) {
     const s = setor.value;
     const list = rows.filter((r) => (!s || r.setor === s) && (!q || r.plaqueta.includes(q) || r.descricao.toLowerCase().includes(q)));
     body.replaceChildren();
-    document.getElementById("crit-count").textContent = `Mostrando ${int.format(list.length)} de ${int.format(rows.length)}.`;
+    const capped = total > rows.length ? ` (os ${int.format(rows.length)} de maior valor de ${int.format(total)} críticos)` : "";
+    document.getElementById("crit-count").textContent = `Mostrando ${int.format(list.length)} de ${int.format(rows.length)}${capped}.`;
     if (!list.length) {
       const tr = el("tr"); tr.append(el("td", { colspan: 9, class: "empty" }, "Nenhum ativo encontrado")); body.append(tr);
       return;
@@ -206,5 +207,5 @@ function renderTable(rows) {
     renderSummary(b.dataset.lang);
   }));
   if (window.Chart) renderCharts(metrics);
-  renderTable(metrics.criticos);
+  renderTable(metrics.criticos, metrics.kpis.total_criticos);
 })();

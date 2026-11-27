@@ -17,8 +17,9 @@ BAD_CONDITION = {"Ruim", "Inservível"}
 MAX_CRITICAL = 200
 
 
-def _query(con: sqlite3.Connection, name: str) -> pd.DataFrame:
-    return pd.read_sql((SQL_DIR / name).read_text(encoding="utf-8"), con)
+def _query(con: sqlite3.Connection, name: str, ref: date) -> pd.DataFrame:
+    sql = (SQL_DIR / name).read_text(encoding="utf-8")
+    return pd.read_sql(sql, con, params={"ref": ref.isoformat()})
 
 
 def _group(df: pd.DataFrame, key: str) -> list[dict]:
@@ -34,10 +35,10 @@ def _group(df: pd.DataFrame, key: str) -> list[dict]:
 
 def build_metrics(db_path: Path, ref: date) -> dict:
     with sqlite3.connect(db_path) as con:
-        in_use = _query(con, "01_ativos_em_uso.sql")
-        write_offs = _query(con, "02_baixas_por_ano.sql")
-        condition = _query(con, "03_conservacao.sql")
-        status = _query(con, "04_resumo_status.sql")
+        in_use = _query(con, "01_ativos_em_uso.sql", ref)
+        write_offs = _query(con, "02_baixas_por_ano.sql", ref)
+        condition = _query(con, "03_conservacao.sql", ref)
+        status = _query(con, "04_resumo_status.sql", ref)
 
     in_use["data_aquisicao"] = pd.to_datetime(in_use["data_aquisicao"]).dt.date
     in_use["valor_contabil"] = [
@@ -54,6 +55,7 @@ def build_metrics(db_path: Path, ref: date) -> dict:
         "Totalmente depreciado" + (" e em mau estado" if e in BAD_CONDITION else "") if v == 0 else "Mau estado de conservação"
         for v, e in zip(critical["valor_contabil"], critical["estado_conservacao"])
     ]
+    total_critical = len(critical)
     critical = critical.sort_values("valor_aquisicao", ascending=False).head(MAX_CRITICAL)
 
     per_year = []
@@ -80,6 +82,7 @@ def build_metrics(db_path: Path, ref: date) -> dict:
             "pct_depreciado": round(1 - book_total / cost_total, 4) if cost_total else 0.0,
             "totalmente_depreciados_em_uso": int((in_use["valor_contabil"] == 0).sum()),
             "baixas_ano_corrente": int(current_year),
+            "total_criticos": int(total_critical),
         },
         "por_setor": _group(in_use, "setor"),
         "por_categoria": _group(in_use, "categoria"),
