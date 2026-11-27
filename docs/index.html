@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão Patrimonial com IA</title>
+  <meta name="description" content="Painel de gestão de ativos imobilizados: depreciação, baixas, estado de conservação e resumo executivo gerado por IA. Dados fictícios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Projeto de portfólio · dados fictícios</p>
+      <h1>Gestão Patrimonial com IA</h1>
+      <p class="lede">Inventário de <span id="lede-total">—</span> ativos imobilizados de uma empresa com matriz em Lucélia/SP e filiais em 5 estados. Depreciação linear pelas taxas da Receita Federal, posição em <span id="lede-date">—</span>.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+
+    <section class="ai card" aria-labelledby="ai-title">
+      <div class="ai-head">
+        <h2 id="ai-title">Resumo executivo</h2>
+        <div class="toggle" role="group" aria-label="Idioma do resumo">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <p class="ai-badge">Gerado por IA (Google Gemini) a partir dos dados agregados abaixo. Revise antes de usar em decisões.</p>
+      <div id="ai-body"><p class="muted">Carregando…</p></div>
+    </section>
+
+    <section class="grid">
+      <figure class="card chart">
+        <figcaption><h2>Valor contábil por setor</h2><p>Ativos em uso, em R$</p></figcaption>
+        <div class="canvas-box tall"><canvas id="c-setor" role="img" aria-label="Valor contábil por setor"></canvas></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><h2>Baixas por ano e motivo</h2><p>Quantidade de ativos baixados</p></figcaption>
+        <div class="canvas-box tall"><canvas id="c-baixas" role="img" aria-label="Baixas por ano e motivo"></canvas></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><h2>Ativos por categoria</h2><p>Valor de aquisição vs. valor contábil, em R$</p></figcaption>
+        <div class="canvas-box"><canvas id="c-categoria" role="img" aria-label="Valor de aquisição e contábil por categoria"></canvas></div>
+      </figure>
+      <figure class="card chart">
+        <figcaption><h2>Estado de conservação</h2><p>Quantidade de ativos em uso</p></figcaption>
+        <div class="canvas-box"><canvas id="c-conservacao" role="img" aria-label="Estado de conservação dos ativos"></canvas></div>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="crit-title">
+      <div class="table-head">
+        <div>
+          <h2 id="crit-title">Ativos críticos em uso</h2>
+          <p class="muted">Totalmente depreciados ou em estado ruim/inservível. Candidatos a substituição ou baixa. <span id="crit-count"></span></p>
+        </div>
+        <div class="filters">
+          <label>Buscar <input type="search" id="f-text" placeholder="Plaqueta ou descrição"></label>
+          <label>Setor <select id="f-setor"><option value="">Todos</option></select></label>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Plaqueta</th><th>Descrição</th><th>Setor</th><th>Unidade</th><th class="num">Idade</th><th class="num">Aquisição</th><th class="num">Contábil</th><th>Estado</th><th>Motivo</th></tr>
+          </thead>
+          <tbody id="crit-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Feito por <a href="https://www.linkedin.com/in/leonardo-santos-ia">Leonardo Santos</a> · Python, SQL (SQLite), pandas, Chart.js e Google Gemini · <a href="https://github.com/Leocpsantos/gestao-patrimonial-ia">código no GitHub</a></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
