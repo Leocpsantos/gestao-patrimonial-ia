@@ -1,5 +1,7 @@
 # Asset Management Dashboard with AI
 
+[![tests](https://github.com/Leocpsantos/gestao-patrimonial-ia/actions/workflows/tests.yml/badge.svg)](https://github.com/Leocpsantos/gestao-patrimonial-ia/actions/workflows/tests.yml)
+
 **Live dashboard:** https://leocpsantos.github.io/gestao-patrimonial-ia/
 
 A fixed-asset control panel built on a realistic, fictional inventory of 1,500 assets. It computes straight-line depreciation, flags assets that should be replaced or written off, and ends with an executive summary written by Google Gemini from the aggregated numbers.
